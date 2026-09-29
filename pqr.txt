@@ -1,0 +1,149 @@
+Practical 3
+Title File recovery
+Problem Statement Write a computer forensic application program for Recovering permanent
+Deleted Files and Deleted Partitions.
+Objective 1) To learn different types of file system.
+2) To understand the use of partitions and its structure.
+To understand the importance of file recovery in forensics.
+S/W Packages And
+Hardware
+Requirements
+1. 64 bit open source LINUX
+2. Eclipse- 64 bit.
+sleuth-kit installed.
+Theory:
+File systems organize how data is stored and retrieved on storage devices like hard drives
+and SSDs.
+Comparison of File Systems in Ubuntu & Windows 10
+Feature Ubuntu (ext4) Windows 10 (NTFS)
+Default FS ext4 NTFS
+Case Sensitivity Case-sensitive Case-insensitive (by default)
+Max File Size Very large (up to 1 EB) Very large (up to 16 EB)
+Journaling Yes Yes
+Permissions Unix-style (user/group/others) ACLs with detailed security
+Symbolic Links Supported Supported (NTFS)
+Drive
+Identification Mount points under / Drive letters (C:\, D:\)
+Compatibility Supports FAT, NTFS, exFAT (read/write with
+tools) Supports FAT, exFAT, ReFS
+A) File recovery
+When a file is deleted, the file system removes the file logically. That is, it removes all the
+meta-data and stamps related to the file. However, the file still resides in the disk as a
+physical entity until it is overwritten by another file. These physical areas can be very easily
+explored and read and converted to a readable file using forensic application.
+File carving can be used to recover data from a hard disk where the metadata is missing or
+damaged, especially by professional data recovery companies.
+There are many Tools available to recover permanently deleted files eg Scalpel , TestDisk
+The Linux and Unix Trash is the equivalent of the Window’s Recycle Bin. Every user has its
+own trash in Linux and Unix Systems.
+By default, the trash is located in the user’s directory = /.local/share/Trash.
+The /.local/share/Trash directory contains two folders, les and info.
+Method 1) Check Trash first
+If you deleted the file via the GUI, the file might be in the Trash.
+• Open Files
+• Check the Trash folder
+• If found, then right-click to Restore
+Method 2) Recover using TestDisk / PhotoRec
+TestDisk is primarily for partition recovery, but it comes with PhotoRec, a file recovery tool
+that works even if the file system is damaged.
+1. Install TestDisk (which includes PhotoRec):
+bash
+sudo apt-get install testdisk
+2. Run PhotoRec with root:
+bash
+sudo photorec
+3. Select the disk where the deleted file was located.
+4. Choose the partition (usually the main Linux partition).
+5. Select the filesystem type (ext2/ext3/ext4 usually).
+6. Choose Free to search only unallocated space or Whole to scan the entire partition.
+7. Select a directory to save recovered files (make sure it’s on a different drive or partition).
+8. Let PhotoRec scan and recover files.
+The Sleuth Kit (TSK)
+is a library and collection of Unix- and Windows- based tools and utilities to allow for the
+forensic analysis of computer systems. TSK can be used to perform investigations and data
+extraction from images of Windows, GNU/Linux and Unix computers. The Sleuth Kit is
+normally used in conjunction with its custom front-end application <Autopsy> to provide a
+user friendly interface. Several other tools also use TSK for file extraction.
+The Sleuth Kit is a free, open source suite that provides a large number of specialized
+command-line based utilities.
+Partition recovery
+To recover a deleted partition, you can utilize specialized data recovery software. Programs
+like EaseUS Partition Recovery, Disk Drill, or AOMEI Partition Assistant can scan your hard
+drive for lost partitions, allowing you to recover them and their data.
+Precautions & risks
+Data Loss Risk:While these tools are effective, there's always a risk of data loss during the
+recovery process, so it's best to avoid writing new data to the affected drive before attempting
+recovery.
+Full Scan:If a quick scan doesn't find the partition, try a full scan, which may take longer but
+can be more thorough.
+Backup:If possible, back up your important data before attempting partition recovery to
+minimize the risk of losing data
+To recover deleted partition
+1) First create a new partition using fdisk by command
+Sudo fdisk /dev/sda
+Press m for menu
+Select n for new partiion
+Select P for primary partition
+Select 1 as we want to create only one partition
+Type “w” then press enter.Your
+drive is now partitioned. Now we need to format it. By default Linux will recognize
+this partition as dev/sdb1.
+To format the partition with an ext3 filesystem by command
+sudo mkfs -t ext3 /dev/sdb1
+2) then delete the partition
+If the partition is mounted, unmount it first vy command
+sudo umount /dev/sdb1
+Open terminal and start fdisk on your disk
+bash
+sudo fdisk /dev/sdb1
+Inside fdisk, type p and press Enter to list partitions.
+To delete a partition, type:
+bash
+d
+If asked, enter the partition number to delete (e.g., 1).
+When done, type:
+bash
+w
+to write the changes to disk and exit.
+Using TestDisk
+TestDisk is a powerful open-source utility to recover lost partitions & other tasks.
+Steps:
+Install TestDisk:
+bash
+sudo apt-get install testdisk
+Run TestDisk with root privileges:
+bash
+sudo testdisk
+Follow the interactive menu to:
+Select the disk to scan.
+Choose the partition table type (usually it auto-detects).
+Select Analyse to search for deleted partitions.
+Review the found partitions and choose to recover or write them back.
+Pros:
+Free, open-source, user-friendly CLI interface
+Supports many file systems (ext4, NTFS, FAT, etc.)
+Can recover partitions and files
+Review Questions:
+1) What are different types of file system?
+2) Explain the use of partitions and its structure.
+3) What is importance of file recovery in forensics?
+4) What are the different ways to recover a deleted file?
+5) What are the different ways to recover a deleted partition?
+6) What is Path of Trash folder in Ubuntu?
+7) How to see hidden files and filesystem of ubuntu?
+8) What are main directories of Ubuntu?
+9) How to list different files and what are the various options of command <ls >used for
+file related function?
+Steps for execution:
+A) File recovery
+Create a file having few text lines.
+Delete that file.
+Recover the file.
+Display directory showing recovered file.
+B) Partition recovery
+Create a Partition.
+Display all the partitions
+Delete newly created Partition.
+Recover the Partition.
+Display all the Partitions
+Attach print of screen shot of above steps
