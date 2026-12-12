@@ -1,0 +1,9 @@
+[core]
+	repositoryformatversion = 0
+	filemode = true
+	bare = false
+	logallrefupdates = true
+	worktree = /workspaces/Functional-2027/ML_Practicals
+[user]
+	email = sync@replit.local
+	name = Project Sync

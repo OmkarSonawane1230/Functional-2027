@@ -1,0 +1,18 @@
+# Project Sync default ignores - edit to control what gets synced.
+node_modules/
+.cache/
+.local/
+.agents/
+.upm/
+__pycache__/
+*.pyc
+.venv/
+venv/
+dist/
+build/
+.next/
+.nuxt/
+out/
+target/
+.DS_Store
+*.log
