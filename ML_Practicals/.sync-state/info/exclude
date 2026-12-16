@@ -1,5 +1,0 @@
-# Project Sync private excludes - managed by sync.sh, do not edit.
-.sync-state/
-.git/
-project_sync.bundle
-project_sync.tar.gz
